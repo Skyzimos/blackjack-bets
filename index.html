@@ -2,239 +2,87 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#092c21">
-<title>Blackjack — House Betting Limits</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#101713">
+<title>The Roulette Room — Home</title>
 <style>
-:root{--gold:#e8c477;--muted:#a8b8ad;color-scheme:dark}
+:root{--bg:#101713;--panel:#19231d;--panel2:#202d25;--gold:#d8b66a;--cream:#f6f0df;--muted:#aab9ad;--felt:#087344}
 *{box-sizing:border-box}
-body{margin:0;background:#0c1712;color:#f8f6ed;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input{font:inherit}
-button:not(.fullscreen-btn){cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
-button:active{transform:scale(.98)}
-.app{width:min(100%,1050px);margin:auto;padding:clamp(16px,3vw,32px);padding-bottom:max(24px,env(safe-area-inset-bottom))}
-.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#c2d1c3;font-weight:750}
-.brand{font-size:21px;font-weight:750;margin-top:5px;letter-spacing:-.5px}
-.board{background:radial-gradient(ellipse at 50% 25%,#176044 0%,#10432f 50%,#092c21 100%);border:1px solid #47745b;border-radius:22px;padding:clamp(18px,3vw,32px);position:relative;overflow:hidden;box-shadow:0 18px 55px #0005;transition:border-radius .28s,padding .28s,box-shadow .28s}
-.fullscreen-btn{background:transparent;color:#fff;border: none;border-radius:10px;padding:9px 12px;font-size:16px;text-align: center;font-weight:700;white-space:nowrap;margin-top: 4px;}
-.board:fullscreen,.board.is-fullscreen{width:100%;height:100%;min-height:100vh;min-height:100dvh;max-width:none;margin:0;border:0;border-radius:0;padding:clamp(20px,5vw,64px);box-shadow:none;display:flex;flex-direction:column;justify-content:center;overflow:auto}
-.board:fullscreen .board-top,.board.is-fullscreen .board-top{margin-bottom:clamp(24px,5vh,54px)}
-.board:fullscreen .metrics,.board.is-fullscreen .metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
-.board:fullscreen .metric,.board.is-fullscreen .metric{padding:clamp(16px,3vw,34px)}
-.board:fullscreen .metric.primary,.board.is-fullscreen .metric.primary{grid-column:auto}
-.board:fullscreen .big,.board.is-fullscreen .big{font-size:clamp(42px,8vw,100px)}
-.board:fullscreen .big.small,.board.is-fullscreen .big.small{font-size:clamp(34px,6vw,72px)}
-.board:fullscreen .eyebrow,.board.is-fullscreen .eyebrow{font-size:clamp(11px,1.4vw,16px)}
-.board:fullscreen .sub,.board.is-fullscreen .sub{font-size:clamp(11px,1.3vw,15px)}
-.board:fullscreen .value,.board.is-fullscreen .value{font-size:clamp(16px,2vw,24px)}
-.board:fullscreen .fullscreen-btn,.board.is-fullscreen .fullscreen-btn{font-size:14px;padding:12px 16px}
-@media(max-width:560px){.board:fullscreen .metrics,.board.is-fullscreen .metrics{grid-template-columns:1fr 1fr}.board:fullscreen .metric.primary,.board.is-fullscreen .metric.primary{grid-column:1/-1}.board:fullscreen .big,.board.is-fullscreen .big{font-size:clamp(38px,10vw,68px)}.board:fullscreen .big.small,.board.is-fullscreen .big.small{font-size:clamp(30px,7vw,48px)}}
-@media(prefers-reduced-motion:reduce){.board{transition:none}}
-.board-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.status{display:inline-flex;align-items:center;gap:7px;background:#ffffff12;border:1px solid #ffffff25;border-radius:30px;padding:7px 11px;color:#dce8dc;font-size:11px;letter-spacing:.8px}
-.dot{height:7px;width:7px;background:#7ed5a2;border-radius:50%}
-.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.metric{background:#ffffff0b;border:1px solid #ffffff20;border-radius:15px;padding:17px;min-width:0}
-.metric.primary{grid-column:1/-1;background:#e8c47712;border-color:#e8c47765}
-.big{font-size:clamp(40px,8vw,76px);font-weight:750;letter-spacing:-3px;line-height:1.05;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.big.small{font-size:clamp(32px,5vw,49px)}
-.unit{font-size:clamp(18px,3vw,28px);color:var(--gold);letter-spacing:-.5px}
-.sub{color:#c1d1c7;font-size:12px;margin-top:9px}
-.divider{height:1px;background:#ffffff25;margin:18px 0}
-.board-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.value{font-size:16px;font-weight:650;margin-top:5px}
-.action{background:var(--gold);color:#17251d;border:0;border-radius:12px;padding:12px 18px;font-weight:750;font-size:14px}
-.secondary{background:#ffffff10;color:white;border:1px solid #ffffff25;border-radius:11px;padding:10px 14px;font-size:13px}
-.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
-.section-title{font-size:14px;font-weight:700}
-.note{color:#aebeb4;font-size:11px;line-height:1.6}
-.presets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
-.preset{background:#ffffff09;border:1px solid #ffffff20;border-radius:12px;padding:13px 12px;text-align:left;color:white;min-height:67px}
-.preset.active{background:#e8c47718;border-color:var(--gold)}
-.preset strong{display:block;font-size:16px;color:#f5d99b}
-.preset small{display:block;color:#aebfb4;margin-top:5px;font-size:11px}
-.drawer{background:#15241d;border:1px solid #455d4d;border-radius:18px;padding:20px;margin-top:16px}
-.drawer.hidden{display:none}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-label{font-size:12px;color:#bdc9c0;display:block;margin-bottom:7px}
-.field{width:100%;background:#111d18;border:1px solid #43594b;color:white;padding:13px;border-radius:10px;font-size:17px;outline:none;min-width:0}
-.field:focus{border-color:var(--gold)}
-.drawer-actions{display:flex;gap:9px;margin-top:19px}
-.drawer-actions button{flex:1}
-.error{color:#ff9d8e;font-size:13px;margin-top:12px}
-.error.hidden{display:none}
-.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:20px}
-@media(min-width:650px){
- .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
- .metric.primary{grid-column:auto}
- .presets{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media(max-width:390px){.app{padding:14px}.metric{padding:13px}.fields{gap:9px}.drawer{padding:15px}}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#304b38 0,#17251b 38%,#0d130f 75%);display:flex;flex-direction:column}
+header{height:62px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16;background:#0b110dcc}
+.brand{font:18px Georgia,serif;letter-spacing:2px;color:var(--gold)}
+header small{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+main{width:min(1050px,100%);margin:auto;padding:48px 24px 60px}
+.intro{text-align:center;margin:0 auto 36px}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:800}
+h1{font:clamp(38px,6vw,58px) Georgia,"Times New Roman",serif;margin:13px 0 12px;letter-spacing:.2px}
+.subtitle{color:var(--muted);font-size:15px;line-height:1.6;max-width:540px;margin:0 auto}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{position:relative;min-height:315px;overflow:hidden;text-decoration:none;color:var(--cream);border:1px solid #ffffff22;border-radius:17px;background:linear-gradient(145deg,#223329,#17221b 72%);box-shadow:0 18px 48px #0005;display:flex;flex-direction:column;padding:25px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:#d8b66a99;box-shadow:0 22px 55px #0008,0 0 0 1px #d8b66a22;outline:none}
+.card:active{transform:scale(.99)}
+.card:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #d8b66a20;border-radius:50%;right:-70px;top:-80px;box-shadow:0 0 0 18px #d8b66a08,0 0 0 38px #d8b66a05;pointer-events:none}
+.card.blackjack{background:linear-gradient(145deg,#25342b,#17221b 75%)}
+.card.roulette{background:linear-gradient(145deg,#075d3a,#123c29 75%)}
+.card-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.number{font:12px Georgia,serif;letter-spacing:2px;color:#d8b66a}
+.status{font-size:9px;letter-spacing:1.5px;color:#b9c9bd;border:1px solid #ffffff25;border-radius:30px;padding:6px 9px}
+.icon{height:88px;display:flex;align-items:center;justify-content:center;margin:22px 0 14px;position:relative;z-index:1}
+.icon svg{height:80px;width:130px;overflow:visible}
+h2{font:30px Georgia,serif;margin:0 0 9px;position:relative;z-index:1}
+.description{color:#b8c8bb;font-size:13px;line-height:1.55;max-width:360px;position:relative;z-index:1}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px;position:relative;z-index:1}
+.launch{font-size:11px;font-weight:800;letter-spacing:1.6px;color:var(--gold)}
+.arrow{height:35px;width:35px;border-radius:50%;display:grid;place-items:center;border:1px solid #d8b66a70;color:var(--gold);font-size:20px;transition:background .2s,color .2s}
+.card:hover .arrow{background:var(--gold);color:#17180f}
+footer{text-align:center;color:#708075;font-size:10px;letter-spacing:1.2px;padding:0 15px 24px}
+@media(max-width:650px){main{padding:35px 15px 40px}.cards{grid-template-columns:1fr;gap:13px}.card{min-height:275px;padding:21px}.intro{margin-bottom:25px}.icon{height:66px;margin:15px 0 12px}.icon svg{height:65px}h2{font-size:27px}}
 </style>
 </head>
 <body>
-<main class="app" id="bjtable">
- <header class="header">
-  <div>
-   <div class="eyebrow" style="color:var(--gold)">THE TABLE • BLACKJACK</div>
-   <div class="brand">House Betting Limits</div>
-  </div>
-  <button class="action" id="settingsOpen" type="button">⚙ Settings</button>
- </header>
-
- <section class="board" aria-label="Current blackjack table betting limits">
-  <div class="board-top">
-   <div class="status"><span class="dot"></span> TABLE ACTIVE</div>
-   <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div class="eyebrow" id="presetName">STANDARD TABLE</div><button class="fullscreen-btn" id="fullscreenToggle" type="button" aria-label="">⛶</button></div>
-  </div>
-  <div class="metrics">
-   <div class="metric primary">
-    <div class="eyebrow">Minimum bet</div>
-    <div class="mt-3" style="margin-top:12px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap"><span class="big" id="minDisplay">$5</span><span class="unit">MIN</span></div>
-    <div class="sub">Smallest permitted wager per hand</div>
-   </div>
-   <div class="metric">
-    <div class="eyebrow">Maximum bet</div>
-    <div style="margin-top:12px"><span class="big small" id="maxDisplay">$100</span></div>
-    <div class="sub">Largest permitted wager per hand</div>
-   </div>
-   <div class="metric">
-    <div class="eyebrow">Bet increment</div>
-    <div style="margin-top:12px"><span class="big small" id="stepDisplay">$5</span></div>
-    <div class="sub">Suggested betting increment</div>
-   </div>
-  </div>
-  <div class="divider"></div>
-  <div class="board-bottom">
-   <div><div class="eyebrow">PERMITTED BETS</div><div class="value" id="rangeDisplay">$5 – $100</div></div>
-   <div style="text-align:right"><div class="eyebrow">TABLE UNIT</div><div class="value" id="unitDisplay">$5 chips</div></div>
-  </div>
+<header>
+ <div class="brand">✦ THE ROULETTE ROOM</div>
+ <small>PRIVATE TABLE · HOME</small>
+</header>
+<main>
+ <section class="intro">
+  <div class="eyebrow">WELCOME TO THE TABLE</div>
+  <h1>Choose your game.</h1>
+  <p class="subtitle">Your private casino floor. Select a table below to open its game controls and get the next round started.</p>
  </section>
-
- <div class="section-head">
-  <div><div class="section-title">Quick table presets</div><div class="note" style="margin-top:4px">Tap to change the table limits instantly.</div></div>
-  <button class="secondary" id="settingsOpen2" type="button">Customize →</button>
- </div>
- <section class="presets" id="quickPresets" aria-label="Betting presets">
-  <button class="preset" data-preset="casual" type="button"><strong>Casual</strong><small>$1 – $25 · $1 increments</small></button>
-  <button class="preset active" data-preset="standard" type="button"><strong>Standard</strong><small>$5 – $100 · $5 increments</small></button>
-  <button class="preset" data-preset="high" type="button"><strong>High stakes</strong><small>$10 – $500 · $10 increments</small></button>
-  <button class="preset" data-preset="low" type="button"><strong>Low stakes</strong><small>$2 – $50 · $2 increments</small></button>
-  <button class="preset" data-preset="micro" type="button"><strong>Micro</strong><small>$0.50 – $10 · $0.50 increments</small></button>
-  <button class="preset" data-preset="custom" type="button"><strong>Custom</strong><small>Your own table rules</small></button>
+ <section class="cards" aria-label="Available games">
+  <a class="card blackjack" href="./blackjack-bets/index.html">
+   <div class="card-top"><span class="number">TABLE 01</span><span class="status">BLACKJACK</span></div>
+   <div class="icon" aria-hidden="true">
+    <svg viewBox="0 0 150 90" fill="none">
+     <g transform="translate(30 8) rotate(-13 35 36)"><rect x="2" y="2" width="65" height="76" rx="6" fill="#f5efdf" stroke="#d8b66a" stroke-width="2"/><text x="12" y="25" fill="#b52d35" font-size="17" font-family="Georgia">A</text><text x="13" y="46" fill="#b52d35" font-size="23" font-family="Georgia">♥</text></g>
+     <g transform="translate(60 5) rotate(11 35 36)"><rect x="2" y="2" width="65" height="76" rx="6" fill="#f5efdf" stroke="#d8b66a" stroke-width="2"/><text x="12" y="25" fill="#171b19" font-size="17" font-family="Georgia">K</text><text x="13" y="47" fill="#171b19" font-size="23" font-family="Georgia">♠</text></g>
+    </svg>
+   </div>
+   <h2>Blackjack</h2>
+   <div class="description">Manage the table, track player bets, and keep the action moving through every hand.</div>
+   <div class="card-bottom"><span class="launch">OPEN BLACKJACK</span><span class="arrow">›</span></div>
+  </a>
+  <a class="card roulette" href="./roulette-table/index.html">
+   <div class="card-top"><span class="number">TABLE 02</span><span class="status">EUROPEAN ROULETTE</span></div>
+   <div class="icon" aria-hidden="true">
+    <svg viewBox="0 0 150 90" fill="none">
+     <circle cx="75" cy="45" r="39" fill="#14251a" stroke="#d8b66a" stroke-width="2"/>
+     <circle cx="75" cy="45" r="32" fill="#0b7545" stroke="#e6d3a0" stroke-width="1.5"/>
+     <circle cx="75" cy="45" r="24" fill="#18251c" stroke="#d8b66a" stroke-width="1"/>
+     <circle cx="75" cy="45" r="16" fill="#b58e45" stroke="#f4dfaa" stroke-width="1.5"/>
+     <circle cx="75" cy="45" r="7" fill="#17251c" stroke="#f4dfaa"/>
+     <g stroke="#e7d8b1" stroke-width="1.3"><path d="M75 6V21M75 69V84M36 45H51M99 45H114M47.4 17.4L58 28M92 62L102.6 72.6M102.6 17.4L92 28M58 62L47.4 72.6"/></g>
+     <circle cx="75" cy="12" r="3" fill="#d8b66a"/><circle cx="108" cy="45" r="3" fill="#b92f35"/><circle cx="42" cy="45" r="3" fill="#f5efdf"/>
+    </svg>
+   </div>
+   <h2>Roulette</h2>
+   <div class="description">Place bets on the single-zero layout, spin your physical wheel, and settle payouts automatically.</div>
+   <div class="card-bottom"><span class="launch">OPEN ROULETTE</span><span class="arrow">›</span></div>
+  </a>
  </section>
-
- <section class="drawer hidden" id="settingsPanel" aria-label="Customize table settings">
-  <div class="drawer-head">
-   <div><div class="eyebrow" style="color:var(--gold)">TABLE CONFIGURATION</div><div class="brand">Customize limits</div></div>
-   <button class="secondary" id="settingsClose" type="button">✕ Close</button>
-  </div>
-  <div class="divider"></div>
-  <div class="fields">
-   <div><label for="minInput">Minimum bet ($)</label><input class="field" id="minInput" type="number" min="0.01" step="0.01" value="5" inputmode="decimal"></div>
-   <div><label for="maxInput">Maximum bet ($)</label><input class="field" id="maxInput" type="number" min="0.01" step="0.01" value="100" inputmode="decimal"></div>
-   <div><label for="stepInput">Bet increment ($)</label><input class="field" id="stepInput" type="number" min="0.01" step="0.01" value="5" inputmode="decimal"></div>
-   <div><label for="chipInput">Chip denomination ($)</label><input class="field" id="chipInput" type="number" min="0.01" step="0.01" value="5" inputmode="decimal"></div>
-  </div>
-  <p class="note" style="margin-top:12px">The increment is a suggested interval between bets. Chip denomination describes the smallest chip available. They don't have to be identical.</p>
-  <div class="drawer-actions">
-   <button class="action" id="apply" type="button">Apply settings</button>
-   <button class="secondary" id="reset" type="button">Reset</button>
-  </div>
-  <div class="error hidden" id="error" role="alert"></div>
- </section>
-
- <footer class="footer">
-  <div class="note">BETTING LIMITS • HOUSE RULES DISPLAY</div>
-  <button class="secondary" id="resetTable" type="button">↺ Reset table</button>
- </footer>
- <p class="note" style="margin-top:9px">These are house-set limits for your home game, not universal blackjack rules. Bets apply to each initial hand; split and double-down wagers are additional and should follow your house limits.</p>
 </main>
-<script>
-(() => {
- 'use strict';
- const $ = id => document.getElementById(id);
- const presets = {
-  casual:{name:'CASUAL TABLE',min:1,max:25,step:1,chip:1},
-  standard:{name:'STANDARD TABLE',min:5,max:100,step:5,chip:5},
-  high:{name:'HIGH STAKES',min:10,max:500,step:10,chip:10},
-  low:{name:'LOW STAKES',min:2,max:50,step:2,chip:2},
-  micro:{name:'MICRO TABLE',min:.5,max:10,step:.5,chip:.5}
- };
- let current={...presets.standard};
- let active='standard';
-
- const money = n => '$' + Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
- function display(){
-  $('minDisplay').textContent=money(current.min);
-  $('maxDisplay').textContent=money(current.max);
-  $('stepDisplay').textContent=money(current.step);
-  $('rangeDisplay').textContent=money(current.min)+' – '+money(current.max);
-  $('unitDisplay').textContent=money(current.chip)+' chips';
-  $('presetName').textContent=current.name;
-  document.querySelectorAll('[data-preset]').forEach(b=>b.classList.toggle('active',b.dataset.preset===active));
-  $('minInput').value=current.min;
-  $('maxInput').value=current.max;
-  $('stepInput').value=current.step;
-  $('chipInput').value=current.chip;
- }
- function openSettings(){ $('settingsPanel').classList.remove('hidden'); }
- const board=document.querySelector('.board');
- const fullscreenButton=$('fullscreenToggle');
- function setFullscreenLabel(on){fullscreenButton.textContent=on?'⤢':'⛶';fullscreenButton.setAttribute('aria-label',on?'Exit fullscreen':'Enter fullscreen');}
- async function toggleFullscreen(){
-  const active=!!document.fullscreenElement||board.classList.contains('is-fullscreen');
-  if(active){
-   if(document.fullscreenElement&&document.exitFullscreen){try{await document.exitFullscreen();}catch(e){board.classList.remove('is-fullscreen');}}
-   board.classList.remove('is-fullscreen');setFullscreenLabel(false);return;
-  }
-  closeSettings();
-  if(board.requestFullscreen){try{await board.requestFullscreen();}catch(e){board.classList.add('is-fullscreen');}}
-  else{board.classList.add('is-fullscreen');}
-  setFullscreenLabel(true);
- }
- fullscreenButton.addEventListener('click',toggleFullscreen);
- document.addEventListener('fullscreenchange',()=>{const on=document.fullscreenElement===board;board.classList.toggle('is-fullscreen',on);setFullscreenLabel(on);});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.fullscreenElement){board.classList.remove('is-fullscreen');setFullscreenLabel(false);}});
- function closeSettings(){ $('settingsPanel').classList.add('hidden'); }
- function setPreset(key){
-  if(key==='custom'){openSettings();$('minInput').focus();return;}
-  current={...presets[key]};active=key;display();closeSettings();
- }
- function applySettings(){
-  const min=Number($('minInput').value),max=Number($('maxInput').value);
-  const step=Number($('stepInput').value),chip=Number($('chipInput').value);
-  const error=$('error');error.classList.add('hidden');
-  if(![min,max,step,chip].every(n=>Number.isFinite(n)&&n>0)){
-   error.textContent='Please enter positive numbers for all four settings.';
-   error.classList.remove('hidden');return;
-  }
-  if(max<min){
-   error.textContent='Maximum bet must be greater than or equal to the minimum bet.';
-   error.classList.remove('hidden');return;
-  }
-  if(step>max-min&&max!==min){
-   error.textContent='Bet increment cannot exceed the difference between the maximum and minimum.';
-   error.classList.remove('hidden');return;
-  }
-  current={min,max,step,chip,name:'CUSTOM TABLE'};
-  active='custom';display();closeSettings();
- }
- document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>setPreset(button.dataset.preset)));
- $('settingsOpen').addEventListener('click',openSettings);
- $('settingsOpen2').addEventListener('click',openSettings);
- $('settingsClose').addEventListener('click',closeSettings);
- $('apply').addEventListener('click',applySettings);
- $('reset').addEventListener('click',()=>{
-  [$('minInput').value,$('maxInput').value,$('stepInput').value,$('chipInput').value]=[5,100,5,5];
-  $('minInput').value=5;$('maxInput').value=100;$('stepInput').value=5;$('chipInput').value=5;
-  $('error').classList.add('hidden');
- });
- $('resetTable').addEventListener('click',()=>setPreset('standard'));
- display();
-})();
-</script>
+<footer>ENJOY THE GAME · PLAY RESPONSIBLY</footer>
 </body>
 </html>
